@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="systems.manifold.all" type="repository">
+    <properties maven-id="systems.manifold:manifold-all:2024.1.29" />
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/lib/manifold-all-2024.1.29.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
