@@ -19,8 +19,8 @@ public class Camera {
             return new Vector(0, 0, 0);
         }
 
-        if(world.hit(r, new Interval(0.001, Integer.MAX_VALUE), hr)){
-            Vector direction = VectorUtility.randomOnHemisphere(hr.normal);
+        if(world.hit(r, new Interval(0.0001, Integer.MAX_VALUE), hr)){
+            Vector direction = hr.normal + VectorUtility.randomUnitVector();
             return 0.5 * rayColor(new Ray(hr.point, direction), depth-1, world, hr);
         }
 
@@ -28,10 +28,21 @@ public class Camera {
         double a = 0.5 * (unitdirection.getY() + 1.0);
         return (1.0-a) * new Vector(1.0, 1.0, 1.0) + a * new Vector(0.5, 0.7, 1.0);
     }
+
+    private double linear_to_gamma(double linear_component){
+        if(linear_component > 0){
+            return Math.sqrt(linear_component);
+        }
+        return 0;
+    }
     private void writeColor(FileWriter picture, Vector pixelColor){
         double r = pixelColor.getX();
         double g = pixelColor.getY();
         double b = pixelColor.getZ();
+
+        r = linear_to_gamma(r);
+        g = linear_to_gamma(g);
+        b = linear_to_gamma(b);
 
         Interval intensity = new Interval(0.000, 0.999);
         int ir = (int) (256 * intensity.clamp(r));
